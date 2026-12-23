@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Шабашки Новороссийск</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 18px;
+  font-family: Arial, sans-serif;
+  background: var(--tg-theme-bg-color, #101820);
+  color: var(--tg-theme-text-color, #ffffff);
+}
+
+h1 { font-size: 27px; margin-bottom: 8px; }
+
+.subtitle {
+  color: var(--tg-theme-hint-color, #999);
+  margin-bottom: 30px;
+}
+
+label {
+  display: block;
+  margin: 20px 0 9px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #444;
+  background: var(--tg-theme-secondary-bg-color, #202b36);
+  color: var(--tg-theme-text-color, white);
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  margin-top: 30px;
+  border: none;
+  border-radius: 12px;
+  background: #229ED9;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.note {
+  margin-top: 18px;
+  color: var(--tg-theme-hint-color, #999);
+  font-size: 13px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<h1>Отклик на шабашку</h1>
+<div class="subtitle">Шабашки Новороссийск</div>
+
+<form id="application">
+  <label>Твоё имя</label>
+  <input id="name" type="text" placeholder="Как тебя зовут?" required>
+
+  <label>Номер телефона</label>
+  <input id="phone" type="tel" placeholder="+7 900 000-00-00" required>
+
+  <button type="submit">ОТПРАВИТЬ ОТКЛИК</button>
+</form>
+
+<div class="note">
+  Нажимая кнопку, ты отправляешь заявку администратору канала.
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+document.getElementById('application').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+
+  if (!name || !phone) return;
+
+  alert('Форма заполнена! Отправка будет подключена следующим шагом.');
+});
+</script>
+
+</body>
+</html>
